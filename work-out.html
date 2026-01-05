@@ -1,0 +1,3627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerFit - Women's Workout Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6b9d;
+            --primary-dark: #c06c84;
+            --beginner-green: #43e97b;
+            --beginner-teal: #38f9d7;
+            --intermediate-orange: #ff9800;
+            --intermediate-red: #ff5722;
+            --advanced-purple: #667eea;
+            --advanced-violet: #764ba2;
+            --bg-dark: #0a0a0a;
+            --bg-light: #0f0f0f;
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Top Navigation Bar */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 107, 157, 0.1);
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9em;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 107, 157, 0.2);
+            border-color: var(--primary-pink);
+        }
+        
+        .logo {
+            font-size: 1.6em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4px;
+            gap: 4px;
+        }
+        
+        .difficulty-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .difficulty-btn:hover {
+            color: var(--text-light);
+        }
+        
+        .difficulty-btn.active.beginner {
+            background: linear-gradient(135deg, var(--beginner-green), var(--beginner-teal));
+            color: white;
+            box-shadow: 0 4px 20px rgba(67, 233, 123, 0.4);
+        }
+        
+        .difficulty-btn.active.intermediate {
+            background: linear-gradient(135deg, var(--intermediate-orange), var(--intermediate-red));
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.4);
+        }
+        
+        .difficulty-icon {
+            font-size: 1.1em;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .streak-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(192, 108, 132, 0.1));
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .streak-icon {
+            font-size: 1.2em;
+        }
+        
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .user-avatar:hover {
+            border-color: var(--primary-pink);
+            transform: scale(1.05);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 30px 50px;
+        }
+        
+        /* Hero Stats Section */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .main-progress-card {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-progress-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-pink), #ff8fab, var(--primary-dark));
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .progress-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .progress-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+        
+        .circular-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .circular-progress svg {
+            transform: rotate(-90deg);
+            width: 120px;
+            height: 120px;
+        }
+        
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+        
+        .circular-progress .bg {
+            stroke: rgba(255, 107, 157, 0.1);
+        }
+        
+        .circular-progress .progress-ring {
+            stroke: url(#progressGradient);
+            stroke-dasharray: 339.292;
+            stroke-dashoffset: 339.292;
+            transition: stroke-dashoffset 0.8s ease;
+        }
+        
+        .progress-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .progress-bar-container {
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink), #ff8fab, var(--primary-dark));
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .mini-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .mini-stat {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 107, 157, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 157, 0.1);
+        }
+        
+        .mini-stat-value {
+            font-size: 1.6em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .mini-stat-label {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        
+        /* Motivation Card */
+        .motivation-card {
+            background: linear-gradient(145deg, rgba(255, 107, 157, 0.15), rgba(192, 108, 132, 0.1));
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .motivation-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 6em;
+            font-weight: 800;
+            opacity: 0.1;
+            color: var(--primary-pink);
+        }
+        
+        .motivation-text {
+            font-size: 1.1em;
+            line-height: 1.7;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .motivation-author {
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn-primary {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .action-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.5);
+        }
+        
+        .action-btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-light);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .action-btn-secondary:hover {
+            background: rgba(255, 107, 157, 0.1);
+            border-color: var(--primary-pink);
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 6px;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            background: transparent;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .nav-tab:hover {
+            color: var(--text-light);
+            background: rgba(255, 107, 157, 0.1);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .tab-icon {
+            font-size: 1.2em;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Workout Sections */
+        .workout-section {
+            margin-bottom: 25px;
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .workout-section:hover {
+            border-color: rgba(255, 107, 157, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.1);
+        }
+        
+        .section-header {
+            padding: 25px 30px;
+            background: linear-gradient(90deg, rgba(255, 107, 157, 0.1), transparent);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+        
+        .section-subtitle {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        
+        .section-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .section-badge.beginner {
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.2), rgba(56, 249, 215, 0.1));
+            color: var(--beginner-green);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+        }
+        
+        .section-badge.intermediate {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 87, 34, 0.1));
+            color: var(--intermediate-orange);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+        
+        .section-exercises {
+            padding: 20px;
+        }
+        
+        /* Exercise Cards */
+        .exercise {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px 25px;
+            margin-bottom: 12px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .exercise:hover {
+            background: rgba(255, 107, 157, 0.05);
+            border-color: rgba(255, 107, 157, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .exercise:last-child {
+            margin-bottom: 0;
+        }
+        
+        .exercise-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+        
+        .exercise-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2), rgba(192, 108, 132, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+        }
+        
+        .exercise-info {
+            flex: 1;
+        }
+        
+        .exercise-name {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 1.05em;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .exercise-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .exercise-details {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        .exercise-muscles {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .muscle-tag {
+            background: rgba(255, 107, 157, 0.1);
+            color: var(--primary-pink);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+        
+        .exercise-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .timer-display {
+            font-family: 'Poppins', monospace;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary-pink);
+            background: rgba(255, 107, 157, 0.1);
+            padding: 8px 14px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .timer-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timer-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .timer-start {
+            background: linear-gradient(135deg, var(--beginner-green), var(--beginner-teal));
+            color: white;
+        }
+        
+        .timer-pause {
+            background: linear-gradient(135deg, var(--intermediate-orange), var(--intermediate-red));
+            color: white;
+        }
+        
+        .timer-reset {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+        }
+        
+        .timer-running .timer-display {
+            animation: pulse 1s infinite;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .checkbox {
+            width: 32px;
+            height: 32px;
+            border: 2px solid rgba(255, 107, 157, 0.4);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            background: transparent;
+        }
+        
+        .checkbox:hover {
+            border-color: var(--primary-pink);
+            background: rgba(255, 107, 157, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .checkbox.checked {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            border-color: transparent;
+            color: white;
+            animation: checkPop 0.3s ease;
+        }
+        
+        @keyframes checkPop {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .exercise.completed {
+            opacity: 0.5;
+            background: rgba(67, 233, 123, 0.05);
+            border-color: rgba(67, 233, 123, 0.2);
+        }
+        
+        .exercise.completed .exercise-name {
+            text-decoration: line-through;
+            color: var(--beginner-green);
+        }
+        
+        /* Section Tips */
+        .section-tip {
+            margin: 15px 20px 20px;
+            padding: 18px 22px;
+            background: linear-gradient(90deg, rgba(255, 152, 0, 0.1), transparent);
+            border-left: 3px solid var(--intermediate-orange);
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .tip-icon {
+            font-size: 1.3em;
+        }
+        
+        .tip-text {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        .tip-text strong {
+            color: var(--intermediate-orange);
+        }
+        
+        /* Stats Grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-pink), #ff8fab);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 157, 0.3);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.15);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-card p {
+            font-size: 0.95em;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        /* Library Styles */
+        .library-search {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .library-search input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            font-size: 1em;
+            background: var(--glass-bg);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .library-search input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .library-search input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            background: rgba(255, 107, 157, 0.05);
+        }
+        
+        .library-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 22px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            border-radius: 25px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        .filter-btn:hover {
+            color: var(--text-light);
+            border-color: rgba(255, 107, 157, 0.3);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+        
+        .exercise-library-card {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .exercise-library-card:hover {
+            border-color: rgba(255, 107, 157, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.1);
+        }
+        
+        .exercise-library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .exercise-library-title {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .exercise-library-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .exercise-tag {
+            background: rgba(255, 107, 157, 0.1);
+            color: var(--primary-pink);
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .exercise-tag.difficulty-beginner {
+            background: rgba(67, 233, 123, 0.15);
+            color: var(--beginner-green);
+        }
+        
+        .exercise-tag.difficulty-intermediate {
+            background: rgba(255, 152, 0, 0.15);
+            color: var(--intermediate-orange);
+        }
+        
+        .library-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-tutorial-btn {
+            background: linear-gradient(135deg, var(--advanced-purple), var(--advanced-violet));
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .view-tutorial-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .add-to-workout-btn {
+            background: linear-gradient(135deg, var(--beginner-green), var(--beginner-teal));
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-to-workout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+        }
+        
+        /* Tutorial Modal */
+        .tutorial-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .tutorial-modal.show {
+            display: flex;
+        }
+        
+        .tutorial-content {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.4s ease;
+        }
+        
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .tutorial-header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+            padding: 35px;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+        }
+        
+        .tutorial-header h2 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .tutorial-meta {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        .close-tutorial {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-tutorial:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+        
+        .tutorial-body {
+            padding: 35px;
+            color: var(--text-light);
+        }
+        
+        .tutorial-section {
+            margin-bottom: 30px;
+        }
+        
+        .tutorial-section h3 {
+            color: var(--primary-pink);
+            font-size: 1.15em;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .tutorial-steps {
+            counter-reset: step-counter;
+        }
+        
+        .tutorial-step {
+            background: rgba(255, 107, 157, 0.05);
+            border: 1px solid rgba(255, 107, 157, 0.1);
+            padding: 20px;
+            padding-left: 65px;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            position: relative;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        .tutorial-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        
+        .breathing-box {
+            background: linear-gradient(135deg, rgba(0, 188, 212, 0.1), rgba(0, 188, 212, 0.05));
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .breathing-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+        
+        .breathing-pattern {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .breath-phase {
+            background: rgba(0, 188, 212, 0.1);
+            padding: 18px 28px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 188, 212, 0.2);
+        }
+        
+        .breath-phase strong {
+            display: block;
+            color: #00bcd4;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .breath-phase span {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        .common-mistakes {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid var(--intermediate-orange);
+            padding: 22px;
+            border-radius: 0 18px 18px 0;
+        }
+        
+        .common-mistakes h4 {
+            color: var(--intermediate-orange);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .common-mistakes ul {
+            margin-left: 20px;
+            color: var(--text-muted);
+        }
+        
+        .common-mistakes li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        /* Custom Workout Builder Styles */
+        .custom-workout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .custom-workout-name {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .custom-workout-name input {
+            width: 100%;
+            padding: 16px 24px;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            font-size: 1.05em;
+            font-weight: 600;
+            background: var(--glass-bg);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .custom-workout-name input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .custom-workout-name input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            background: rgba(255, 107, 157, 0.05);
+        }
+        
+        .saved-workouts {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+        
+        .saved-workouts h3 {
+            color: var(--primary-pink);
+            margin-bottom: 18px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .saved-workout-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 18px 22px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .saved-workout-item:hover {
+            border-color: rgba(255, 107, 157, 0.3);
+            background: rgba(255, 107, 157, 0.05);
+        }
+        
+        .saved-workout-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .saved-workout-info h4 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .saved-workout-info span {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        .saved-workout-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .saved-workout-actions button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .load-workout-btn {
+            background: linear-gradient(135deg, var(--advanced-purple), var(--advanced-violet));
+            color: white;
+        }
+        
+        .load-workout-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .delete-workout-btn {
+            background: rgba(255, 87, 34, 0.2);
+            color: var(--intermediate-red);
+        }
+        
+        .delete-workout-btn:hover {
+            background: rgba(255, 87, 34, 0.3);
+        }
+        
+        .custom-exercises-list {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 28px;
+            min-height: 200px;
+        }
+        
+        .custom-exercises-list h3 {
+            color: var(--primary-pink);
+            margin-bottom: 18px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .custom-exercise-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 18px 22px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .custom-exercise-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .custom-exercise-info span {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        .custom-exercise-config {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .custom-exercise-config input {
+            width: 65px;
+            padding: 10px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            text-align: center;
+            background: var(--glass-bg);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        .custom-exercise-config input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+        }
+        
+        .custom-exercise-config label {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        .remove-exercise-btn {
+            background: rgba(255, 87, 34, 0.2);
+            color: var(--intermediate-red);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-exercise-btn:hover {
+            background: rgba(255, 87, 34, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .empty-workout-message {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 50px 20px;
+        }
+        
+        .empty-workout-message p {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .custom-workout-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        /* Celebration Modal */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+        
+        .celebration.show {
+            display: flex;
+        }
+        
+        .celebration-content {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 500px;
+            animation: celebratePop 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .celebration-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--beginner-green), var(--beginner-teal), var(--primary-pink));
+        }
+        
+        @keyframes celebratePop {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(2deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        
+        .celebration-emoji {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        
+        .celebration-content h2 {
+            background: linear-gradient(135deg, var(--primary-pink), #ff8fab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .celebration-content p {
+            color: var(--text-muted);
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .celebration-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .celebration-stat {
+            text-align: center;
+        }
+        
+        .celebration-stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--beginner-green);
+        }
+        
+        .celebration-stat-label {
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+        
+        /* Onboarding Modal */
+        .onboarding-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 4000;
+        }
+        
+        .onboarding-modal.show {
+            display: flex;
+        }
+        
+        .onboarding-content {
+            background: linear-gradient(145deg, #161616, #1a1a1a);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            max-width: 600px;
+            width: 90%;
+            animation: slideUp 0.5s ease;
+            overflow: hidden;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .onboarding-header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-dark));
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .onboarding-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .onboarding-header p {
+            opacity: 0.9;
+            font-size: 1.05em;
+        }
+        
+        .onboarding-body {
+            padding: 40px;
+        }
+        
+        .difficulty-choice {
+            margin-bottom: 30px;
+        }
+        
+        .difficulty-choice h3 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        .difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .difficulty-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-option:hover {
+            border-color: rgba(255, 107, 157, 0.3);
+            background: rgba(255, 107, 157, 0.05);
+        }
+        
+        .difficulty-option.selected.beginner {
+            border-color: var(--beginner-green);
+            background: rgba(67, 233, 123, 0.1);
+        }
+        
+        .difficulty-option.selected.intermediate {
+            border-color: var(--intermediate-orange);
+            background: rgba(255, 152, 0, 0.1);
+        }
+        
+        .difficulty-option-icon {
+            font-size: 2.5em;
+            margin-bottom: 12px;
+        }
+        
+        .difficulty-option-title {
+            font-weight: 700;
+            font-size: 1.15em;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        
+        .difficulty-option-desc {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .onboarding-features {
+            margin-bottom: 30px;
+        }
+        
+        .onboarding-features h3 {
+            color: var(--text-light);
+            margin-bottom: 18px;
+            font-size: 1.1em;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.95em;
+        }
+        
+        .feature-item-icon {
+            color: var(--beginner-green);
+            font-size: 1.1em;
+        }
+        
+        .onboarding-action {
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-navbar {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .nav-center {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .difficulty-selector {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 90px 15px 30px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .mini-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .exercise {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .exercise-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .difficulty-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SVG Gradient Definition -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#ff6b9d"/>
+                <stop offset="100%" style="stop-color:#ff8fab"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <div class="nav-left">
+            <a href="index.html" class="back-btn">
+                <span>←</span>
+                <span>Home</span>
+            </a>
+            <div class="logo">HerFit</div>
+        </div>
+        
+        <div class="nav-center">
+            <div class="difficulty-selector">
+                <button class="difficulty-btn beginner active" onclick="setDifficulty('beginner')">
+                    <span class="difficulty-icon">🌱</span>
+                    <span>Beginner</span>
+                </button>
+                <button class="difficulty-btn intermediate" onclick="setDifficulty('intermediate')">
+                    <span class="difficulty-icon">🔥</span>
+                    <span>Intermediate</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <div class="streak-badge">
+                <span class="streak-icon">🔥</span>
+                <span id="streakCount">3 Day Streak</span>
+            </div>
+            <div class="user-avatar">HF</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Stats Section -->
+        <div class="hero-stats">
+            <div class="main-progress-card">
+                <div class="progress-header">
+                    <div>
+                        <div class="progress-title">Today's Workout Progress</div>
+                        <div class="progress-subtitle" id="difficultyLabel">🌱 Beginner Mode • Focus on Form</div>
+                    </div>
+                    <div class="circular-progress">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="bg" cx="60" cy="60" r="54"/>
+                            <circle class="progress-ring" id="circularProgress" cx="60" cy="60" r="54"/>
+                        </svg>
+                        <div class="progress-percentage" id="progressPercent">0%</div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Progress</span>
+                        <span id="progressText">0 of 14 exercises</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="mini-stats">
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="totalExercises">14</div>
+                        <div class="mini-stat-label">Total Exercises</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="completedExercises">0</div>
+                        <div class="mini-stat-label">Completed</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="estCalories">0</div>
+                        <div class="mini-stat-label">Est. Calories</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="motivation-card">
+                <p class="motivation-text" id="motivationQuote">Strong women lift each other up. Today, lift yourself up.</p>
+                <span class="motivation-author">— Daily Motivation 💕</span>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="action-btn action-btn-primary" onclick="resetWorkout()">
+                <span>🔄</span>
+                <span>Start Fresh</span>
+            </button>
+            <button class="action-btn action-btn-secondary" onclick="saveProgress()">
+                <span>💾</span>
+                <span>Save Progress</span>
+            </button>
+            <button class="action-btn action-btn-secondary" onclick="shareProgress()">
+                <span>📱</span>
+                <span>Share Achievement</span>
+            </button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('workouts')">
+                <span class="tab-icon">💪</span>
+                <span>My Workout</span>
+            </button>
+            <button class="nav-tab" onclick="switchTab('library')">
+                <span class="tab-icon">📚</span>
+                <span>Exercise Library</span>
+            </button>
+            <button class="nav-tab" onclick="switchTab('custom')">
+                <span class="tab-icon">✨</span>
+                <span>Custom Workout</span>
+            </button>
+        </div>
+
+        <!-- Tab 1: My Workout -->
+        <div id="workouts-tab" class="tab-content active">
+                <!-- Upper Body Section -->
+            <div class="workout-section" data-difficulty="beginner">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-icon">💪</div>
+                        <div>
+                            <div class="section-title">Upper Body Sculpting</div>
+                            <div class="section-subtitle">Build strength and definition</div>
+                        </div>
+                    </div>
+                    <span class="section-badge beginner">Beginner Friendly</span>
+                </div>
+                <div class="section-exercises">
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🔄</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Arm Circles & Shoulder Presses</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 12 reps with light weights</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Shoulders</span>
+                                        <span class="muscle-tag">Arms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🏋️</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Tricep Dips</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 10 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Triceps</span>
+                                        <span class="muscle-tag">Chest</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">💪</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Push-ups (Modified or Regular)</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 8-12 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Chest</span>
+                                        <span class="muscle-tag">Core</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-tip">
+                    <span class="tip-icon">💡</span>
+                    <span class="tip-text"><strong>Pro Tip:</strong> Focus on form over speed. Engage your core throughout each movement!</span>
+                </div>
+            </div>
+
+            <!-- Lower Body Section -->
+            <div class="workout-section" data-difficulty="beginner">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-icon">🍑</div>
+                        <div>
+                            <div class="section-title">Lower Body & Glutes</div>
+                            <div class="section-subtitle">Sculpt and strengthen your legs</div>
+                        </div>
+                    </div>
+                    <span class="section-badge beginner">Beginner Friendly</span>
+                </div>
+                <div class="section-exercises">
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🌉</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Glute Bridges</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">4 sets × 15 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Glutes</span>
+                                        <span class="muscle-tag">Hamstrings</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🦵</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Sumo Squats</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 12 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Quads</span>
+                                        <span class="muscle-tag">Inner Thighs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🚶</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Walking Lunges</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 10 per leg</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Quads</span>
+                                        <span class="muscle-tag">Glutes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🔥</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Fire Hydrants</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 15 per side</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Glutes</span>
+                                        <span class="muscle-tag">Hip Abductors</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-tip">
+                    <span class="tip-icon">💡</span>
+                    <span class="tip-text"><strong>Pro Tip:</strong> Really squeeze those glutes at the top! Feel the burn, embrace the strength.</span>
+                </div>
+            </div>
+
+            <!-- Core Section -->
+            <div class="workout-section" data-difficulty="beginner">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-icon">✨</div>
+                        <div>
+                            <div class="section-title">Core & Flexibility</div>
+                            <div class="section-subtitle">Strengthen your foundation</div>
+                        </div>
+                    </div>
+                    <span class="section-badge beginner">Beginner Friendly</span>
+                </div>
+                <div class="section-exercises">
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🧘</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Plank Hold</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 45 seconds</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Core</span>
+                                        <span class="muscle-tag">Shoulders</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🚴</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Bicycle Crunches</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 20 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Obliques</span>
+                                        <span class="muscle-tag">Abs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">💯</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Pilates Hundreds</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 30 pulses</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Core</span>
+                                        <span class="muscle-tag">Stability</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🐱</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Cat-Cow Stretches</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">2 minutes, slow and controlled</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Spine</span>
+                                        <span class="muscle-tag">Flexibility</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-tip">
+                    <span class="tip-icon">💡</span>
+                    <span class="tip-text"><strong>Pro Tip:</strong> Breathe deeply! Core work is as much about mind-body connection as strength.</span>
+                </div>
+            </div>
+
+            <!-- Cardio Section -->
+            <div class="workout-section" data-difficulty="intermediate">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <div class="section-icon">💃</div>
+                        <div>
+                            <div class="section-title">Cardio & Dance</div>
+                            <div class="section-subtitle">Get your heart pumping</div>
+                        </div>
+                    </div>
+                    <span class="section-badge intermediate">Intermediate</span>
+                </div>
+                <div class="section-exercises">
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🦵</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">High Knees</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 30 seconds</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Cardio</span>
+                                        <span class="muscle-tag">Hip Flexors</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">⭐</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Jumping Jacks</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">3 sets × 20 reps</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Full Body</span>
+                                        <span class="muscle-tag">Cardio</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                    <div class="exercise" onclick="toggleExercise(this)">
+                        <div class="exercise-left">
+                            <div class="exercise-icon">🎵</div>
+                            <div class="exercise-info">
+                                <div class="exercise-name">Dance It Out!</div>
+                                <div class="exercise-meta">
+                                    <span class="exercise-details">5 minutes to your favorite song</span>
+                                    <div class="exercise-muscles">
+                                        <span class="muscle-tag">Fun</span>
+                                        <span class="muscle-tag">Full Body</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="exercise-right">
+                            <div class="timer-container" onclick="event.stopPropagation()">
+                                <span class="timer-display">00:00</span>
+                                <button class="timer-btn timer-start" onclick="startTimer(this)">▶</button>
+                                <button class="timer-btn timer-reset" onclick="resetTimer(this)">↺</button>
+                            </div>
+                            <div class="checkbox"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-tip">
+                    <span class="tip-icon">💡</span>
+                    <span class="tip-text"><strong>Pro Tip:</strong> Make it fun! Put on your favorite playlist and move your body with joy.</span>
+                </div>
+            </div>
+        </div><!-- End of workouts-tab -->
+            
+            <!-- Tab 2: Exercise Library -->
+            <div id="library-tab" class="tab-content">
+                <div class="library-search">
+                    <input type="text" id="librarySearch" placeholder="🔍 Search exercises by name or muscle group..." oninput="filterLibrary()">
+                </div>
+                
+                <div class="library-filters">
+                    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                    <button class="filter-btn" onclick="setFilter('upper', this)">Upper Body</button>
+                    <button class="filter-btn" onclick="setFilter('lower', this)">Lower Body</button>
+                    <button class="filter-btn" onclick="setFilter('core', this)">Core</button>
+                    <button class="filter-btn" onclick="setFilter('cardio', this)">Cardio</button>
+                    <button class="filter-btn" onclick="setFilter('flexibility', this)">Flexibility</button>
+                    <button class="filter-btn" onclick="setFilter('beginner', this)">🌱 Beginner</button>
+                    <button class="filter-btn" onclick="setFilter('intermediate', this)">🔥 Intermediate</button>
+                </div>
+                
+                <div id="exerciseLibrary">
+                    <!-- Library cards will be inserted here by JavaScript -->
+                </div>
+            </div><!-- End of library-tab -->
+            
+            <!-- Tab 3: Custom Workout -->
+            <div id="custom-tab" class="tab-content">
+                <div class="custom-workout-header">
+                    <div class="custom-workout-name">
+                        <input type="text" id="customWorkoutName" placeholder="Name your workout... (e.g., Morning Power)">
+                    </div>
+                    <button class="action-btn action-btn-primary" onclick="saveCustomWorkout()">
+                        <span>💾</span>
+                        <span>Save Workout</span>
+                    </button>
+                </div>
+                
+                <div class="saved-workouts" id="savedWorkoutsSection">
+                    <h3>📁 Your Saved Workouts</h3>
+                    <div id="savedWorkoutsList">
+                        <p style="color: var(--text-muted); text-align: center; padding: 30px;">No saved workouts yet. Create your first one below! ✨</p>
+                    </div>
+                </div>
+                
+                <div class="custom-exercises-list">
+                    <h3>🏋️ Your Custom Workout</h3>
+                    <div id="customExercisesList">
+                        <div class="empty-workout-message">
+                            <p>Your workout is empty!</p>
+                            <span>Go to the Exercise Library and click "+ Add" to build your workout</span>
+                        </div>
+                    </div>
+                    <div class="custom-workout-actions">
+                        <button class="action-btn action-btn-primary" onclick="startCustomWorkout()">
+                            <span>▶️</span>
+                            <span>Start This Workout</span>
+                        </button>
+                        <button class="action-btn action-btn-secondary" onclick="clearCustomWorkout()">
+                            <span>🗑️</span>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+            </div><!-- End of custom-tab -->
+        </div>
+    </div>
+    
+    <!-- Tutorial Modal -->
+    <div class="tutorial-modal" id="tutorialModal">
+        <div class="tutorial-content">
+            <div class="tutorial-header">
+                <h2 id="tutorialTitle">Exercise Name</h2>
+                <p class="tutorial-meta" id="tutorialMeta">Category • Difficulty</p>
+                <button class="close-tutorial" onclick="closeTutorial()">×</button>
+            </div>
+            <div class="tutorial-body" id="tutorialBody">
+                <!-- Tutorial content inserted by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Celebration Modal -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="celebration-emoji">🎉</div>
+            <h2>You Did It!</h2>
+            <p>Workout Complete! You're absolutely amazing! 💪✨</p>
+            <div class="celebration-stats">
+                <div class="celebration-stat">
+                    <div class="celebration-stat-value" id="celebrationExercises">14</div>
+                    <div class="celebration-stat-label">Exercises</div>
+                </div>
+                <div class="celebration-stat">
+                    <div class="celebration-stat-value" id="celebrationCalories">~180</div>
+                    <div class="celebration-stat-label">Est. Calories</div>
+                </div>
+            </div>
+            <button class="action-btn action-btn-primary" onclick="closeCelebration()">Keep Going! 💪</button>
+        </div>
+    </div>
+    
+    <!-- Onboarding Modal -->
+    <div class="onboarding-modal" id="onboardingModal">
+        <div class="onboarding-content">
+            <div class="onboarding-header">
+                <h2>Welcome to HerFit! ✨</h2>
+                <p>Let's personalize your workout experience</p>
+            </div>
+            <div class="onboarding-body">
+                <div class="difficulty-choice">
+                    <h3>Choose Your Fitness Level</h3>
+                    <div class="difficulty-options">
+                        <div class="difficulty-option beginner" onclick="selectOnboardingDifficulty('beginner', this)">
+                            <div class="difficulty-option-icon">🌱</div>
+                            <div class="difficulty-option-title">Beginner</div>
+                            <div class="difficulty-option-desc">New to fitness or getting back into it. Focus on proper form and building consistency.</div>
+                        </div>
+                        <div class="difficulty-option intermediate" onclick="selectOnboardingDifficulty('intermediate', this)">
+                            <div class="difficulty-option-icon">🔥</div>
+                            <div class="difficulty-option-title">Intermediate</div>
+                            <div class="difficulty-option-desc">You've been working out regularly. Ready for more challenging exercises and higher intensity.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="onboarding-features">
+                    <h3>What You'll Get</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <span class="feature-item-icon">✓</span>
+                            <span>Personalized workout recommendations</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-item-icon">✓</span>
+                            <span>Progress tracking & celebrations</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-item-icon">✓</span>
+                            <span>Video tutorials for each exercise</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-item-icon">✓</span>
+                            <span>Custom workout builder</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="onboarding-action">
+                    <button class="action-btn action-btn-primary" onclick="completeOnboarding()" id="startWorkoutBtn" disabled style="opacity: 0.5;">
+                        <span>Let's Start!</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // GLOBAL STATE MANAGEMENT
+        // ==========================================
+        let currentDifficulty = localStorage.getItem('herfit_difficulty') || 'beginner';
+        let onboardingComplete = localStorage.getItem('herfit_onboarding_complete') === 'true';
+        let customWorkoutExercises = [];
+        let currentFilter = 'all';
+        
+        // Motivational quotes
+        const motivationalQuotes = [
+            "Strong women lift each other up. Today, lift yourself up.",
+            "You don't have to be great to start, but you have to start to be great.",
+            "Every rep is a step closer to the woman you want to become.",
+            "Progress, not perfection. You're doing amazing! 💪",
+            "Your body can stand almost anything. It's your mind that you need to convince.",
+            "Push yourself, because no one else is going to do it for you.",
+            "The only bad workout is the one that didn't happen.",
+            "Make yourself proud!"
+        ];
+
+        // ==========================================
+        // EXERCISE LIBRARY DATABASE
+        // ==========================================
+        const exerciseLibrary = [
+            {
+                id: 1,
+                name: "Push-ups",
+                category: "upper",
+                difficulty: "Beginner",
+                muscles: ["Chest", "Triceps", "Shoulders"],
+                defaultSets: 3,
+                defaultReps: 10,
+                steps: [
+                    "Start in a high plank position with hands slightly wider than shoulder-width apart",
+                    "Keep your body in a straight line from head to heels - engage your core",
+                    "Lower your chest toward the floor by bending your elbows at a 45-degree angle",
+                    "Go down until your chest nearly touches the floor (or as low as comfortable)",
+                    "Push through your palms to extend your arms and return to starting position",
+                    "Keep your neck neutral - look at a spot on the floor about a foot ahead of your hands"
+                ],
+                breathing: {
+                    inhale: "Lower down",
+                    exhale: "Push up",
+                    pattern: "Inhale for 2 counts down, exhale for 2 counts up",
+                    tip: "Never hold your breath! Consistent breathing powers your muscles."
+                },
+                commonMistakes: [
+                    "Letting hips sag or pike up - keep body in straight line",
+                    "Flaring elbows out to 90° - keep them at 45° angle",
+                    "Looking up and straining neck - keep gaze down",
+                    "Not going low enough - aim for full range of motion"
+                ],
+                modifications: "Drop to knees for easier version, or elevate hands on a bench"
+            },
+            {
+                id: 2,
+                name: "Squats",
+                category: "lower",
+                difficulty: "Beginner",
+                muscles: ["Quadriceps", "Glutes", "Hamstrings"],
+                defaultSets: 3,
+                defaultReps: 15,
+                steps: [
+                    "Stand with feet shoulder-width apart, toes pointing slightly outward",
+                    "Engage your core and keep your chest lifted throughout the movement",
+                    "Initiate the movement by pushing your hips back, as if sitting into a chair",
+                    "Bend your knees and lower until thighs are parallel to the floor (or as low as comfortable)",
+                    "Keep your weight in your heels and mid-foot - you should be able to wiggle your toes",
+                    "Drive through your heels to stand back up, squeezing glutes at the top"
+                ],
+                breathing: {
+                    inhale: "Lower down",
+                    exhale: "Stand up",
+                    pattern: "Deep breath in as you descend, powerful exhale as you rise",
+                    tip: "Breathing properly increases core stability and power output."
+                },
+                commonMistakes: [
+                    "Knees caving inward - push them out over your toes",
+                    "Rising onto toes - keep weight in heels",
+                    "Rounding lower back - maintain neutral spine",
+                    "Not going deep enough - aim for thighs parallel to floor"
+                ],
+                modifications: "Use a chair behind you for guidance, or hold onto a wall for balance"
+            },
+            {
+                id: 3,
+                name: "Plank Hold",
+                category: "core",
+                difficulty: "Beginner",
+                muscles: ["Core", "Shoulders", "Back"],
+                defaultSets: 3,
+                defaultReps: 45,
+                isTimeBased: true,
+                steps: [
+                    "Start on forearms and toes, elbows directly under shoulders",
+                    "Create a straight line from head to heels - imagine a rod along your spine",
+                    "Engage your core by pulling belly button toward spine",
+                    "Squeeze your glutes and quadriceps to keep body rigid",
+                    "Keep your neck neutral - look at a spot between your hands",
+                    "Hold this position for the target duration, focusing on form over time"
+                ],
+                breathing: {
+                    inhale: "Steady breath in",
+                    exhale: "Controlled breath out",
+                    pattern: "Breathe normally and steadily - 4 counts in, 4 counts out",
+                    tip: "Deep diaphragmatic breathing helps maintain the hold longer."
+                },
+                commonMistakes: [
+                    "Hips sagging toward floor - squeeze core and glutes",
+                    "Hips piking up too high - lower until body is straight",
+                    "Holding breath - keep breathing steadily",
+                    "Looking up and straining neck - keep gaze down"
+                ],
+                modifications: "Drop to knees for easier version, or do wall plank standing"
+            },
+            {
+                id: 4,
+                name: "Glute Bridges",
+                category: "lower",
+                difficulty: "Beginner",
+                muscles: ["Glutes", "Hamstrings", "Core"],
+                defaultSets: 4,
+                defaultReps: 15,
+                steps: [
+                    "Lie on your back with knees bent, feet flat on floor hip-width apart",
+                    "Place feet close enough that you can touch your heels with fingertips",
+                    "Engage your core and press your lower back into the floor",
+                    "Push through your heels to lift hips toward the ceiling",
+                    "Squeeze your glutes hard at the top - form a straight line from shoulders to knees",
+                    "Lower back down with control, hovering just above the floor before next rep"
+                ],
+                breathing: {
+                    inhale: "Lower down",
+                    exhale: "Lift hips up",
+                    pattern: "Breathe out forcefully as you squeeze glutes at the top",
+                    tip: "Exhaling during the lift helps maximize glute activation."
+                },
+                commonMistakes: [
+                    "Pushing through toes instead of heels - dig heels into floor",
+                    "Hyperextending lower back at top - stop when body is straight",
+                    "Not squeezing glutes - focus on the muscle contraction",
+                    "Rushing the movement - control both up and down"
+                ],
+                modifications: "Single-leg version for more challenge, or add resistance band above knees"
+            },
+            {
+                id: 5,
+                name: "Lunges",
+                category: "lower",
+                difficulty: "Intermediate",
+                muscles: ["Quadriceps", "Glutes", "Hamstrings"],
+                defaultSets: 3,
+                defaultReps: 12,
+                steps: [
+                    "Stand tall with feet hip-width apart, hands on hips or by your sides",
+                    "Take a controlled step forward with one leg, about 2-3 feet",
+                    "Lower your body until both knees are bent at approximately 90 degrees",
+                    "Front knee should be directly above ankle, not pushed forward past toes",
+                    "Back knee should hover just above the floor without touching",
+                    "Push through front heel to return to standing, then alternate legs"
+                ],
+                breathing: {
+                    inhale: "Step forward and lower",
+                    exhale: "Push back to standing",
+                    pattern: "Inhale on the way down, exhale as you drive back up",
+                    tip: "Controlled breathing helps maintain balance throughout the movement."
+                },
+                commonMistakes: [
+                    "Front knee extending past toes - take a longer step",
+                    "Leaning torso forward - keep chest upright",
+                    "Back knee hitting the floor hard - hover just above",
+                    "Narrow stance causing balance issues - step slightly outward"
+                ],
+                modifications: "Hold onto a wall for balance, or do reverse lunges for easier version"
+            },
+            {
+                id: 6,
+                name: "Bicycle Crunches",
+                category: "core",
+                difficulty: "Intermediate",
+                muscles: ["Obliques", "Rectus Abdominis", "Hip Flexors"],
+                defaultSets: 3,
+                defaultReps: 20,
+                steps: [
+                    "Lie on your back with hands gently behind your head (don't pull on neck)",
+                    "Lift shoulder blades off the floor and raise legs with knees bent at 90°",
+                    "Extend your right leg out straight while rotating torso to bring right elbow toward left knee",
+                    "Switch sides in a pedaling motion - extend left leg while rotating right",
+                    "Focus on rotating from your core, not just moving your elbows",
+                    "Keep lower back pressed into the floor throughout the movement"
+                ],
+                breathing: {
+                    inhale: "Center position",
+                    exhale: "Each rotation",
+                    pattern: "Exhale as you rotate to each side, inhale as you pass through center",
+                    tip: "Exhaling on the twist deepens the core contraction."
+                },
+                commonMistakes: [
+                    "Pulling on neck with hands - keep elbows wide, light touch behind head",
+                    "Moving too fast - slow, controlled movements are more effective",
+                    "Not fully extending the leg - straighten completely",
+                    "Lower back arching off floor - keep it pressed down"
+                ],
+                modifications: "Keep feet on the floor and just do upper body rotation"
+            },
+            {
+                id: 7,
+                name: "Jumping Jacks",
+                category: "cardio",
+                difficulty: "Beginner",
+                muscles: ["Full Body", "Cardiovascular"],
+                defaultSets: 3,
+                defaultReps: 30,
+                steps: [
+                    "Stand with feet together and arms at your sides",
+                    "Jump and spread your feet wider than hip-width apart",
+                    "Simultaneously raise both arms overhead until hands nearly touch",
+                    "Jump again to return feet together and lower arms to sides",
+                    "Land softly on the balls of your feet to reduce impact",
+                    "Keep a steady rhythm and maintain good posture throughout"
+                ],
+                breathing: {
+                    inhale: "Arms up, feet out",
+                    exhale: "Arms down, feet together",
+                    pattern: "Match your breath to the movement rhythm",
+                    tip: "Rhythmic breathing increases endurance and prevents fatigue."
+                },
+                commonMistakes: [
+                    "Landing on flat feet with locked knees - land softly on balls of feet",
+                    "Letting arms only go halfway up - full range of motion",
+                    "Hunching shoulders - keep shoulders back and down",
+                    "Going too fast too soon - build up speed gradually"
+                ],
+                modifications: "Step side to side instead of jumping (low-impact version)"
+            },
+            {
+                id: 8,
+                name: "High Knees",
+                category: "cardio",
+                difficulty: "Beginner",
+                muscles: ["Hip Flexors", "Core", "Cardiovascular"],
+                defaultSets: 3,
+                defaultReps: 30,
+                isTimeBased: true,
+                steps: [
+                    "Stand tall with feet hip-width apart, arms bent at 90 degrees",
+                    "Drive your right knee up toward your chest as high as possible",
+                    "Quickly switch and drive your left knee up as right foot lands",
+                    "Pump your arms in opposition to your legs (like running in place)",
+                    "Stay on the balls of your feet for quick transitions",
+                    "Keep your core tight and maintain an upright posture"
+                ],
+                breathing: {
+                    inhale: "2-3 steps",
+                    exhale: "2-3 steps",
+                    pattern: "Quick rhythmic breaths - in through nose, out through mouth",
+                    tip: "Don't hold your breath - maintain steady quick breaths."
+                },
+                commonMistakes: [
+                    "Leaning back - stay upright or lean slightly forward",
+                    "Knees not coming up high enough - aim for hip level",
+                    "Landing heavily on heels - stay on balls of feet",
+                    "Arms not moving - pump arms for more intensity"
+                ],
+                modifications: "March in place with high knees for lower-impact version"
+            },
+            {
+                id: 9,
+                name: "Tricep Dips",
+                category: "upper",
+                difficulty: "Intermediate",
+                muscles: ["Triceps", "Shoulders", "Chest"],
+                defaultSets: 3,
+                defaultReps: 10,
+                steps: [
+                    "Sit on edge of a sturdy chair or bench, hands gripping the edge beside hips",
+                    "Walk feet forward and lift hips off the seat, arms supporting your weight",
+                    "Keep feet flat on floor with knees bent (easier) or legs extended (harder)",
+                    "Lower your body by bending elbows to about 90 degrees",
+                    "Keep elbows pointing straight back, not flaring out to sides",
+                    "Push through palms to straighten arms and return to starting position"
+                ],
+                breathing: {
+                    inhale: "Lower down",
+                    exhale: "Push up",
+                    pattern: "Inhale as you bend elbows, exhale as you push back up",
+                    tip: "Exhaling on the push helps engage your core and generate power."
+                },
+                commonMistakes: [
+                    "Elbows flaring out to sides - keep them pointed back",
+                    "Shoulders shrugging up to ears - keep shoulders down",
+                    "Going too low - stop at 90 degrees to protect shoulders",
+                    "Moving too far from the chair - stay close to the edge"
+                ],
+                modifications: "Keep feet closer for easier version, or elevate feet for more challenge"
+            },
+            {
+                id: 10,
+                name: "Mountain Climbers",
+                category: "cardio",
+                difficulty: "Intermediate",
+                muscles: ["Core", "Hip Flexors", "Shoulders", "Cardiovascular"],
+                defaultSets: 3,
+                defaultReps: 30,
+                isTimeBased: true,
+                steps: [
+                    "Start in a high plank position, hands directly under shoulders",
+                    "Keep your body in a straight line, core engaged throughout",
+                    "Drive your right knee toward your chest",
+                    "Quickly switch legs, extending right leg back while bringing left knee forward",
+                    "Continue alternating legs in a running motion",
+                    "Keep hips level - don't let them bounce up and down"
+                ],
+                breathing: {
+                    inhale: "2-3 steps",
+                    exhale: "2-3 steps",
+                    pattern: "Quick rhythmic breathing, don't hold your breath",
+                    tip: "Focus on steady breathing to maintain endurance."
+                },
+                commonMistakes: [
+                    "Hips bouncing up and down - keep them level",
+                    "Shoulders moving past wrists - keep hands under shoulders",
+                    "Not bringing knees far enough forward - drive toward chest",
+                    "Head dropping - keep neck neutral, gaze at floor"
+                ],
+                modifications: "Slow the pace down, or step feet in one at a time"
+            },
+            {
+                id: 11,
+                name: "Cat-Cow Stretches",
+                category: "flexibility",
+                difficulty: "Beginner",
+                muscles: ["Spine", "Core", "Back"],
+                defaultSets: 2,
+                defaultReps: 60,
+                isTimeBased: true,
+                steps: [
+                    "Start on hands and knees, wrists under shoulders, knees under hips",
+                    "COW: Inhale and arch your back, dropping belly toward floor, lift head and tailbone up",
+                    "Let your shoulder blades draw together on your back",
+                    "CAT: Exhale and round your spine toward ceiling, tuck chin to chest",
+                    "Draw your navel toward spine and let shoulder blades spread apart",
+                    "Flow smoothly between positions, one breath per movement"
+                ],
+                breathing: {
+                    inhale: "Cow pose (arch back)",
+                    exhale: "Cat pose (round spine)",
+                    pattern: "Deep, slow breaths - 4 counts inhale, 4 counts exhale",
+                    tip: "Let your breath guide the movement - this is a moving meditation."
+                },
+                commonMistakes: [
+                    "Moving too fast - slow down and connect with breath",
+                    "Only moving middle back - move entire spine from tailbone to head",
+                    "Locking elbows - keep slight bend in arms",
+                    "Holding breath - breath is essential to this exercise"
+                ],
+                modifications: "Can be done seated in a chair for those with knee issues"
+            },
+            {
+                id: 12,
+                name: "Sumo Squats",
+                category: "lower",
+                difficulty: "Beginner",
+                muscles: ["Inner Thighs", "Glutes", "Quadriceps"],
+                defaultSets: 3,
+                defaultReps: 12,
+                steps: [
+                    "Stand with feet wider than shoulder-width, toes pointed out at 45 degrees",
+                    "Keep your chest up and core engaged throughout",
+                    "Lower down by bending knees, pushing them out toward your toes",
+                    "Keep your back straight and avoid leaning forward",
+                    "Lower until thighs are parallel to floor or as low as comfortable",
+                    "Push through heels to stand, squeezing inner thighs and glutes"
+                ],
+                breathing: {
+                    inhale: "Lower down",
+                    exhale: "Stand up",
+                    pattern: "Deep breath in on the descent, strong exhale on the rise",
+                    tip: "Exhaling powerfully helps activate glutes at the top."
+                },
+                commonMistakes: [
+                    "Knees caving inward - push them out toward pinky toes",
+                    "Leaning too far forward - keep chest proud",
+                    "Coming up on toes - keep weight in heels",
+                    "Toes not turned out enough - point them at 45-degree angle"
+                ],
+                modifications: "Hold onto a wall for balance, or add a pulse at the bottom"
+            },
+            {
+                id: 13,
+                name: "Fire Hydrants",
+                category: "lower",
+                difficulty: "Beginner",
+                muscles: ["Glutes", "Hip Abductors", "Core"],
+                defaultSets: 3,
+                defaultReps: 15,
+                steps: [
+                    "Start on hands and knees, wrists under shoulders, knees under hips",
+                    "Keep your core engaged and back flat throughout",
+                    "Keeping knee bent at 90 degrees, lift one leg out to the side",
+                    "Raise until your thigh is parallel to the floor (or as high as comfortable)",
+                    "Pause at the top and squeeze your glute",
+                    "Lower with control and repeat. Complete all reps before switching sides"
+                ],
+                breathing: {
+                    inhale: "Lower leg down",
+                    exhale: "Lift leg up",
+                    pattern: "Exhale on the effort (lifting), inhale on the return",
+                    tip: "Strong exhale helps maximize glute activation at the top."
+                },
+                commonMistakes: [
+                    "Rotating hips or shoulders - keep both level",
+                    "Arching lower back - maintain neutral spine",
+                    "Rushing the movement - slow and controlled wins",
+                    "Not lifting high enough - aim for thigh parallel to floor"
+                ],
+                modifications: "Add ankle weights or resistance band for more challenge"
+            },
+            {
+                id: 14,
+                name: "Russian Twists",
+                category: "core",
+                difficulty: "Intermediate",
+                muscles: ["Obliques", "Rectus Abdominis", "Hip Flexors"],
+                defaultSets: 3,
+                defaultReps: 20,
+                steps: [
+                    "Sit on floor with knees bent, feet flat (or elevated for more challenge)",
+                    "Lean back slightly to about 45 degrees, keeping back straight",
+                    "Clasp hands together in front of chest (or hold a weight)",
+                    "Engage your core and rotate your torso to the right",
+                    "Bring hands (or weight) beside your right hip",
+                    "Rotate through center to the left side. Each side = 1 rep"
+                ],
+                breathing: {
+                    inhale: "Center position",
+                    exhale: "Each twist",
+                    pattern: "Quick exhale on each rotation, inhale through center",
+                    tip: "Exhaling on the twist creates deeper core engagement."
+                },
+                commonMistakes: [
+                    "Only moving arms, not torso - rotate from your core",
+                    "Rounding lower back - keep chest lifted",
+                    "Moving too fast - control the movement",
+                    "Leaning too far back - maintain 45-degree angle"
+                ],
+                modifications: "Keep feet on floor for easier version, or hold a dumbbell for more challenge"
+            },
+            {
+                id: 15,
+                name: "Arm Circles",
+                category: "upper",
+                difficulty: "Beginner",
+                muscles: ["Shoulders", "Upper Back", "Arms"],
+                defaultSets: 3,
+                defaultReps: 20,
+                steps: [
+                    "Stand with feet shoulder-width apart, arms extended straight out to sides",
+                    "Keep arms at shoulder height, palms facing down",
+                    "Make small circles forward with both arms simultaneously",
+                    "Keep circles controlled, about the size of a dinner plate",
+                    "After half the reps, reverse direction to make backward circles",
+                    "Keep core engaged and avoid swaying your body"
+                ],
+                breathing: {
+                    inhale: "2-3 circles",
+                    exhale: "2-3 circles",
+                    pattern: "Steady, rhythmic breathing throughout",
+                    tip: "Don't hold your breath - maintain a natural breathing pattern."
+                },
+                commonMistakes: [
+                    "Making circles too big - keep them small and controlled",
+                    "Dropping arms below shoulder height - maintain arm position",
+                    "Swinging body for momentum - stay still except for arms",
+                    "Tensing neck and shoulders up - keep them relaxed"
+                ],
+                modifications: "Add light weights for more challenge, or do single arm at a time"
+            },
+            {
+                id: 16,
+                name: "Dead Bug",
+                category: "core",
+                difficulty: "Beginner",
+                muscles: ["Core", "Hip Flexors", "Lower Back"],
+                defaultSets: 3,
+                defaultReps: 10,
+                steps: [
+                    "Lie on back with arms extended toward ceiling, legs raised with knees bent 90°",
+                    "Press lower back firmly into the floor - this is key!",
+                    "Slowly lower right arm behind head while extending left leg forward",
+                    "Keep lower back pressed into floor throughout - don't let it arch",
+                    "Return to starting position with control",
+                    "Repeat with opposite arm and leg. Each side = 1 rep"
+                ],
+                breathing: {
+                    inhale: "Starting position",
+                    exhale: "Extend arm and leg",
+                    pattern: "Exhale as you extend, inhale as you return",
+                    tip: "Exhaling helps maintain pressure of lower back into floor."
+                },
+                commonMistakes: [
+                    "Lower back arching off floor - reduce range of motion if needed",
+                    "Moving too fast - slow and controlled is essential",
+                    "Holding breath - exhale during the extension",
+                    "Not extending fully - reach arm and leg as far as possible"
+                ],
+                modifications: "Reduce range of motion, or just move legs (not arms) to start"
+            },
+            {
+                id: 17,
+                name: "Superman Hold",
+                category: "core",
+                difficulty: "Beginner",
+                muscles: ["Lower Back", "Glutes", "Upper Back"],
+                defaultSets: 3,
+                defaultReps: 10,
+                steps: [
+                    "Lie face down with arms extended overhead and legs straight",
+                    "Keep head in neutral position, looking at the floor",
+                    "Simultaneously lift arms, chest, and legs off the floor",
+                    "Squeeze your glutes and back muscles at the top",
+                    "Hold for 2-3 seconds at the top of the movement",
+                    "Lower with control and repeat"
+                ],
+                breathing: {
+                    inhale: "Prepare on the floor",
+                    exhale: "Lift up",
+                    pattern: "Exhale as you lift, hold breath briefly at top, inhale as you lower",
+                    tip: "Breathing helps you maintain the lift and engage muscles properly."
+                },
+                commonMistakes: [
+                    "Looking up and straining neck - keep gaze at floor",
+                    "Only lifting upper body - engage glutes to lift legs too",
+                    "Hyperextending lower back - focus on lengthening, not height",
+                    "Rushing the movement - hold at top and lower with control"
+                ],
+                modifications: "Lift just arms or just legs separately, then progress to both"
+            },
+            {
+                id: 18,
+                name: "Wall Sit",
+                category: "lower",
+                difficulty: "Beginner",
+                muscles: ["Quadriceps", "Glutes", "Core"],
+                defaultSets: 3,
+                defaultReps: 30,
+                isTimeBased: true,
+                steps: [
+                    "Stand with back against a wall, feet shoulder-width apart",
+                    "Walk feet forward about 2 feet from the wall",
+                    "Slide down the wall until thighs are parallel to floor",
+                    "Keep knees at 90-degree angle, directly over ankles",
+                    "Press lower back flat against the wall",
+                    "Hold this position, keeping hands off your thighs"
+                ],
+                breathing: {
+                    inhale: "4 counts",
+                    exhale: "4 counts",
+                    pattern: "Deep, steady breathing throughout the hold",
+                    tip: "Focus on your breath to distract from the burn!"
+                },
+                commonMistakes: [
+                    "Knees extending past toes - walk feet further from wall",
+                    "Not going low enough - aim for thighs parallel to floor",
+                    "Hands resting on thighs - keep them off for full benefit",
+                    "Holding breath - breathe steadily throughout"
+                ],
+                modifications: "Don't go as low for easier version, or hold a weight for more challenge"
+            }
+        ];
+        
+        // ==========================================
+        // INITIALIZATION & DIFFICULTY MANAGEMENT
+        // ==========================================
+        function initializeApp() {
+            // Check if first visit
+            if (!onboardingComplete) {
+                showOnboarding();
+            }
+            
+            // Apply saved difficulty
+            applyDifficulty(currentDifficulty);
+            
+            // Update motivation quote
+            updateMotivationQuote();
+            
+            // Initialize all data
+            updateStats();
+            renderExerciseLibrary();
+            renderSavedWorkouts();
+            
+            // Update circular progress
+            updateCircularProgress();
+        }
+        
+        function setDifficulty(difficulty) {
+            currentDifficulty = difficulty;
+            localStorage.setItem('herfit_difficulty', difficulty);
+            applyDifficulty(difficulty);
+        }
+        
+        function applyDifficulty(difficulty) {
+            // Update button states
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.difficulty-btn.${difficulty}`)?.classList.add('active');
+            
+            // Update label
+            if (difficulty === 'beginner') {
+                const label = document.getElementById('difficultyLabel');
+                if (label) label.textContent = '🌱 Beginner Mode • Focus on Form';
+            } else {
+                const label = document.getElementById('difficultyLabel');
+                if (label) label.textContent = '🔥 Intermediate Mode • Build Strength';
+            }
+            
+            // Filter exercises by difficulty
+            filterExercisesByDifficulty();
+        }
+        
+        function filterExercisesByDifficulty() {
+            const sections = document.querySelectorAll('.workout-section');
+            sections.forEach(section => {
+                const sectionDifficulty = section.getAttribute('data-difficulty');
+                if (currentDifficulty === 'beginner') {
+                    section.style.display = 'block';
+                } else if (currentDifficulty === 'intermediate') {
+                    section.style.display = 'block';
+                }
+            });
+        }
+        
+        // ==========================================
+        // ONBOARDING EXPERIENCE
+        // ==========================================
+        function showOnboarding() {
+            const modal = document.getElementById('onboardingModal');
+            if (modal) modal.classList.add('show');
+        }
+        
+        function selectOnboardingDifficulty(difficulty, element) {
+            document.querySelectorAll('.difficulty-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // Enable start button
+            const startBtn = document.getElementById('startWorkoutBtn');
+            if (startBtn) {
+                startBtn.disabled = false;
+                startBtn.style.opacity = '1';
+            }
+            
+            // Set difficulty
+            currentDifficulty = difficulty;
+        }
+        
+        function completeOnboarding() {
+            localStorage.setItem('herfit_difficulty', currentDifficulty);
+            localStorage.setItem('herfit_onboarding_complete', 'true');
+            onboardingComplete = true;
+            const modal = document.getElementById('onboardingModal');
+            if (modal) modal.classList.remove('show');
+            applyDifficulty(currentDifficulty);
+            initializeApp();
+        }
+        
+        // ==========================================
+        // MOTIVATION & UPDATES
+        // ==========================================
+        function updateMotivationQuote() {
+            const randomIndex = Math.floor(Math.random() * motivationalQuotes.length);
+            const quoteEl = document.getElementById('motivationQuote');
+            if (quoteEl) quoteEl.textContent = motivationalQuotes[randomIndex];
+        }
+        
+        // ==========================================
+        // TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.closest('.nav-tab').classList.add('active');
+            const tabEl = document.getElementById(tabName + '-tab');
+            if (tabEl) tabEl.classList.add('active');
+            
+            if (tabName === 'library') {
+                renderExerciseLibrary();
+            }
+            if (tabName === 'custom') {
+                renderSavedWorkouts();
+                renderCustomWorkoutList();
+            }
+        }
+        
+        // ==========================================
+        // EXERCISE LIBRARY FUNCTIONS
+        // ==========================================
+        function renderExerciseLibrary() {
+            const searchEl = document.getElementById('librarySearch');
+            const searchTerm = searchEl ? searchEl.value.toLowerCase() : '';
+            const container = document.getElementById('exerciseLibrary');
+            
+            if (!container) return;
+            
+            let filteredExercises = exerciseLibrary.filter(ex => {
+                const matchesSearch = ex.name.toLowerCase().includes(searchTerm) || 
+                                     ex.muscles.some(m => m.toLowerCase().includes(searchTerm));
+                let matchesFilter = currentFilter === 'all';
+                
+                if (!matchesFilter) {
+                    if (currentFilter === 'beginner' && ex.difficulty === 'Beginner') matchesFilter = true;
+                    if (currentFilter === 'intermediate' && ex.difficulty === 'Intermediate') matchesFilter = true;
+                    if (ex.category === currentFilter) matchesFilter = true;
+                }
+                
+                return matchesSearch && matchesFilter;
+            });
+            
+            container.innerHTML = filteredExercises.map(ex => `
+                <div class="exercise-library-card">
+                    <div class="exercise-library-header">
+                        <div>
+                            <div class="exercise-library-title">${ex.name}</div>
+                            <div class="exercise-library-meta">
+                                <span class="exercise-tag">${ex.category.charAt(0).toUpperCase() + ex.category.slice(1)}</span>
+                                <span class="exercise-tag difficulty-${ex.difficulty.toLowerCase()}">${ex.difficulty}</span>
+                                ${ex.muscles.map(m => `<span class="exercise-tag">${m}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="library-actions">
+                            <button class="view-tutorial-btn" onclick="openTutorial(${ex.id})">
+                                <span>📖</span>
+                                <span>Tutorial</span>
+                            </button>
+                            <button class="add-to-workout-btn" onclick="addToCustomWorkout(${ex.id})">
+                                <span>+</span>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterLibrary() {
+            renderExerciseLibrary();
+        }
+        
+        function setFilter(filter, button) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            renderExerciseLibrary();
+        }
+        
+        // ==========================================
+        // TUTORIAL MODAL
+        // ==========================================
+        function openTutorial(exerciseId) {
+            const exercise = exerciseLibrary.find(ex => ex.id === exerciseId);
+            if (!exercise) return;
+            
+            const titleEl = document.getElementById('tutorialTitle');
+            const metaEl = document.getElementById('tutorialMeta');
+            const bodyEl = document.getElementById('tutorialBody');
+            
+            if (titleEl) titleEl.textContent = exercise.name;
+            if (metaEl) metaEl.textContent = 
+                `${exercise.category.charAt(0).toUpperCase() + exercise.category.slice(1)} • ${exercise.difficulty} • ${exercise.muscles.join(', ')}`;
+            
+            if (bodyEl) {
+                const bodyHtml = `
+                    <div class="tutorial-section">
+                        <h3>🎯 Step-by-Step Instructions</h3>
+                        <div class="tutorial-steps">
+                            ${exercise.steps.map(step => `<div class="tutorial-step">${step}</div>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="tutorial-section">
+                        <h3>🌬️ Breathing Technique</h3>
+                        <div class="breathing-box">
+                            <div class="breathing-icon">🧘‍♀️</div>
+                            <div class="breathing-pattern">
+                                <div class="breath-phase">
+                                    <strong>Inhale</strong>
+                                    <span>${exercise.breathing.inhale}</span>
+                                </div>
+                                <div class="breath-phase">
+                                    <strong>Exhale</strong>
+                                    <span>${exercise.breathing.exhale}</span>
+                                </div>
+                            </div>
+                            <p style="margin-top: 15px; color: #00bcd4;"><strong>Pattern:</strong> ${exercise.breathing.pattern}</p>
+                            <p style="margin-top: 10px; color: var(--text-muted); font-style: italic;">💡 ${exercise.breathing.tip}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tutorial-section">
+                        <div class="common-mistakes">
+                            <h4>⚠️ Common Mistakes to Avoid</h4>
+                            <ul>
+                                ${exercise.commonMistakes.map(mistake => `<li>${mistake}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tutorial-section">
+                        <h3>💪 Modifications</h3>
+                        <p style="color: var(--text-muted); padding: 15px; background: rgba(255,255,255,0.03); border-radius: 10px;">${exercise.modifications}</p>
+                    </div>
+                `;
+                bodyEl.innerHTML = bodyHtml;
+            }
+            
+            const modal = document.getElementById('tutorialModal');
+            if (modal) modal.classList.add('show');
+        }
+        
+        function closeTutorial() {
+            const modal = document.getElementById('tutorialModal');
+            if (modal) modal.classList.remove('show');
+        }
+        
+        const tutorialModal = document.getElementById('tutorialModal');
+        if (tutorialModal) {
+            tutorialModal.addEventListener('click', function(e) {
+                if (e.target === this) closeTutorial();
+            });
+        }
+        
+        // ==========================================
+        // CUSTOM WORKOUT BUILDER
+        // ==========================================
+        function addToCustomWorkout(exerciseId) {
+            const exercise = exerciseLibrary.find(ex => ex.id === exerciseId);
+            if (!exercise) return;
+            
+            if (customWorkoutExercises.find(ex => ex.id === exerciseId)) {
+                alert(`${exercise.name} is already in your workout! 💪`);
+                return;
+            }
+            
+            customWorkoutExercises.push({
+                id: exercise.id,
+                name: exercise.name,
+                sets: exercise.defaultSets,
+                reps: exercise.defaultReps,
+                isTimeBased: exercise.isTimeBased || false
+            });
+            
+            renderCustomWorkoutList();
+            alert(`✨ ${exercise.name} added to your custom workout!`);
+        }
+        
+        function renderCustomWorkoutList() {
+            const container = document.getElementById('customExercisesList');
+            if (!container) return;
+            
+            if (customWorkoutExercises.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-workout-message">
+                        <p>Your workout is empty!</p>
+                        <span>Go to the Exercise Library and click "+ Add" to build your workout</span>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = customWorkoutExercises.map((ex, index) => `
+                <div class="custom-exercise-item">
+                    <div class="custom-exercise-info">
+                        <span>${index + 1}. ${ex.name}</span>
+                    </div>
+                    <div class="custom-exercise-config">
+                        <input type="number" value="${ex.sets}" min="1" max="10" 
+                               onchange="updateCustomExercise(${ex.id}, 'sets', this.value)">
+                        <label>sets ×</label>
+                        <input type="number" value="${ex.reps}" min="1" max="100"
+                               onchange="updateCustomExercise(${ex.id}, 'reps', this.value)">
+                        <label>${ex.isTimeBased ? 'sec' : 'reps'}</label>
+                        <button class="remove-exercise-btn" onclick="removeFromCustomWorkout(${ex.id})">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateCustomExercise(exerciseId, field, value) {
+            const exercise = customWorkoutExercises.find(ex => ex.id === exerciseId);
+            if (exercise) {
+                exercise[field] = parseInt(value);
+            }
+        }
+        
+        function removeFromCustomWorkout(exerciseId) {
+            customWorkoutExercises = customWorkoutExercises.filter(ex => ex.id !== exerciseId);
+            renderCustomWorkoutList();
+        }
+        
+        function clearCustomWorkout() {
+            if (confirm('Clear all exercises from your custom workout?')) {
+                customWorkoutExercises = [];
+                renderCustomWorkoutList();
+            }
+        }
+        
+        function saveCustomWorkout() {
+            const nameEl = document.getElementById('customWorkoutName');
+            const name = nameEl ? nameEl.value.trim() : '';
+            
+            if (!name) {
+                alert('Please give your workout a name! 💕');
+                return;
+            }
+            
+            if (customWorkoutExercises.length === 0) {
+                alert('Add some exercises to your workout first! 💪');
+                return;
+            }
+            
+            let savedWorkouts = JSON.parse(localStorage.getItem('herfit_custom_workouts') || '[]');
+            savedWorkouts.push({
+                id: Date.now(),
+                name: name,
+                exercises: [...customWorkoutExercises],
+                createdAt: new Date().toLocaleDateString()
+            });
+            
+            localStorage.setItem('herfit_custom_workouts', JSON.stringify(savedWorkouts));
+            
+            if (nameEl) nameEl.value = '';
+            customWorkoutExercises = [];
+            
+            renderCustomWorkoutList();
+            renderSavedWorkouts();
+            
+            alert(`✨ "${name}" saved! You can load it anytime from Your Saved Workouts.`);
+        }
+        
+        function renderSavedWorkouts() {
+            const container = document.getElementById('savedWorkoutsList');
+            if (!container) return;
+            
+            const savedWorkouts = JSON.parse(localStorage.getItem('herfit_custom_workouts') || '[]');
+            
+            if (savedWorkouts.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 30px;">No saved workouts yet. Create your first one below! ✨</p>`;
+                return;
+            }
+            
+            container.innerHTML = savedWorkouts.map(workout => `
+                <div class="saved-workout-item">
+                    <div class="saved-workout-info">
+                        <h4>${workout.name}</h4>
+                        <span>${workout.exercises.length} exercises • Created ${workout.createdAt}</span>
+                    </div>
+                    <div class="saved-workout-actions">
+                        <button class="load-workout-btn" onclick="loadSavedWorkout(${workout.id})">Load</button>
+                        <button class="delete-workout-btn" onclick="deleteSavedWorkout(${workout.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadSavedWorkout(workoutId) {
+            const savedWorkouts = JSON.parse(localStorage.getItem('herfit_custom_workouts') || '[]');
+            const workout = savedWorkouts.find(w => w.id === workoutId);
+            
+            if (workout) {
+                customWorkoutExercises = [...workout.exercises];
+                const nameEl = document.getElementById('customWorkoutName');
+                if (nameEl) nameEl.value = workout.name;
+                renderCustomWorkoutList();
+                alert(`✨ "${workout.name}" loaded! You can edit it or start working out.`);
+            }
+        }
+        
+        function deleteSavedWorkout(workoutId) {
+            if (!confirm('Delete this workout?')) return;
+            
+            let savedWorkouts = JSON.parse(localStorage.getItem('herfit_custom_workouts') || '[]');
+            savedWorkouts = savedWorkouts.filter(w => w.id !== workoutId);
+            localStorage.setItem('herfit_custom_workouts', JSON.stringify(savedWorkouts));
+            
+            renderSavedWorkouts();
+        }
+        
+        function startCustomWorkout() {
+            if (customWorkoutExercises.length === 0) {
+                alert('Add some exercises first! 💪');
+                return;
+            }
+            
+            alert('🎉 Starting your custom workout! Switching to workout view...');
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelector('.nav-tab').classList.add('active');
+            const workoutTab = document.getElementById('workouts-tab');
+            if (workoutTab) workoutTab.classList.add('active');
+        }
+
+        // ==========================================
+        // TIMER FUNCTIONS
+        // ==========================================
+        const timerData = new Map();
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        }
+        
+        function startTimer(button) {
+            const container = button.closest('.timer-container');
+            const display = container.querySelector('.timer-display');
+            
+            if (!timerData.has(container)) {
+                timerData.set(container, { seconds: 0, intervalId: null });
+            }
+            
+            const data = timerData.get(container);
+            
+            if (data.intervalId) {
+                clearInterval(data.intervalId);
+                data.intervalId = null;
+                button.innerHTML = '▶';
+                button.classList.remove('timer-pause');
+                button.classList.add('timer-start');
+                container.classList.remove('timer-running');
+            } else {
+                data.intervalId = setInterval(() => {
+                    data.seconds++;
+                    display.textContent = formatTime(data.seconds);
+                }, 1000);
+                button.innerHTML = '⏸';
+                button.classList.remove('timer-start');
+                button.classList.add('timer-pause');
+                container.classList.add('timer-running');
+            }
+        }
+        
+        function resetTimer(button) {
+            const container = button.closest('.timer-container');
+            const display = container.querySelector('.timer-display');
+            const startBtn = container.querySelector('.timer-start, .timer-pause');
+            
+            const data = timerData.get(container);
+            
+            if (data) {
+                if (data.intervalId) {
+                    clearInterval(data.intervalId);
+                }
+                data.seconds = 0;
+                data.intervalId = null;
+            }
+            
+            display.textContent = '00:00';
+            startBtn.innerHTML = '▶';
+            startBtn.classList.remove('timer-pause');
+            startBtn.classList.add('timer-start');
+            container.classList.remove('timer-running');
+        }
+        
+        // ==========================================
+        // EXERCISE TRACKING & PROGRESS
+        // ==========================================
+        function toggleExercise(element) {
+            const checkbox = element.querySelector('.checkbox');
+            
+            element.classList.toggle('completed');
+            checkbox.classList.toggle('checked');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.innerHTML = '✓';
+                playConfetti(element);
+            } else {
+                checkbox.innerHTML = '';
+            }
+            
+            updateStats();
+        }
+        
+        function playConfetti(element) {
+            element.style.animation = 'none';
+            setTimeout(() => {
+                element.style.animation = 'checkPop 0.3s ease';
+            }, 10);
+        }
+        
+        function updateStats() {
+            const totalExercises = document.querySelectorAll('.exercise').length;
+            const completedExercises = document.querySelectorAll('.exercise.completed').length;
+            const percentage = totalExercises > 0 ? Math.round((completedExercises / totalExercises) * 100) : 0;
+            
+            const totalEl = document.getElementById('totalExercises');
+            const completedEl = document.getElementById('completedExercises');
+            const percentEl = document.getElementById('progressPercent');
+            const textEl = document.getElementById('progressText');
+            const barEl = document.getElementById('progressBar');
+            const caloriesEl = document.getElementById('estCalories');
+            
+            if (totalEl) totalEl.textContent = totalExercises;
+            if (completedEl) completedEl.textContent = completedExercises;
+            if (percentEl) percentEl.textContent = percentage + '%';
+            if (textEl) textEl.textContent = `${completedExercises} of ${totalExercises} exercises`;
+            if (barEl) barEl.style.width = percentage + '%';
+            
+            // Estimate calories (rough calculation)
+            const estimatedCalories = Math.round(completedExercises * 8 + Math.random() * 20);
+            if (caloriesEl) caloriesEl.textContent = estimatedCalories;
+            
+            // Update circular progress
+            updateCircularProgress();
+            
+            if (percentage === 100 && completedExercises > 0) {
+                showCelebration();
+            }
+        }
+        
+        function updateCircularProgress() {
+            const totalExercises = document.querySelectorAll('.exercise').length;
+            const completedExercises = document.querySelectorAll('.exercise.completed').length;
+            const percentage = totalExercises > 0 ? (completedExercises / totalExercises) * 100 : 0;
+            
+            const circle = document.getElementById('circularProgress');
+            if (!circle) return;
+            
+            const radius = circle.getAttribute('r');
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            circle.style.strokeDashoffset = offset;
+        }
+        
+        function showCelebration() {
+            const celebrationEl = document.getElementById('celebrationExercises');
+            const total = document.querySelectorAll('.exercise').length;
+            if (celebrationEl) celebrationEl.textContent = total;
+            
+            const celebration = document.getElementById('celebration');
+            if (celebration) celebration.classList.add('show');
+        }
+        
+        function closeCelebration() {
+            const celebration = document.getElementById('celebration');
+            if (celebration) celebration.classList.remove('show');
+        }
+        
+        function resetWorkout() {
+            if (confirm('Start a fresh workout? This will uncheck all exercises.')) {
+                const exercises = document.querySelectorAll('.exercise');
+                
+                exercises.forEach(exercise => {
+                    exercise.classList.remove('completed');
+                    const checkbox = exercise.querySelector('.checkbox');
+                    checkbox.classList.remove('checked');
+                    checkbox.innerHTML = '';
+                });
+                
+                updateStats();
+                alert('Fresh start! You\'ve got this, queen! 💪✨');
+            }
+        }
+        
+        function saveProgress() {
+            const completed = document.querySelectorAll('.exercise.completed').length;
+            const total = document.querySelectorAll('.exercise').length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            // Store progress in localStorage
+            let workoutHistory = JSON.parse(localStorage.getItem('herfit_workout_history') || '[]');
+            workoutHistory.push({
+                date: new Date().toLocaleDateString(),
+                exercisesCompleted: completed,
+                totalExercises: total,
+                percentage: percentage,
+                difficulty: currentDifficulty
+            });
+            localStorage.setItem('herfit_workout_history', JSON.stringify(workoutHistory.slice(-30))); // Keep last 30
+            
+            alert(`✨ Progress Saved! ✨\n\nYou completed ${completed} out of ${total} exercises (${percentage}%).\n\nYou're doing amazing! Keep it up! 💕`);
+        }
+        
+        function shareProgress() {
+            const completed = document.querySelectorAll('.exercise.completed').length;
+            const total = document.querySelectorAll('.exercise').length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            const message = `🎉 Just completed ${percentage}% of my HerFit workout! ${completed}/${total} exercises done! 💪✨ #HerFit #FitnessJourney #StrongWomen`;
+            
+            alert(`📱 Share Your Achievement!\n\n${message}\n\nCopy this message to share on social media! 💕`);
+        }
+        
+        // ==========================================
+        // PAGE INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+        
+        // Update quote periodically
+        setInterval(updateMotivationQuote, 60000); // Every minute
+    </script>
+</body>
+</html>
